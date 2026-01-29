@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Alumnos - FCA UAQ</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        
+        .header {
+            background-color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .logo-img {
+            height: 100px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #003366;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .error {
+            color: #d9534f;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        button {
+            background-color: #003366;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        button:hover {
+            background-color: #004080;
+        }
+        
+        .success-message {
+            background-color: #dff0d8;
+            color: #3c763d;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logos">
+            <img src="logo_universidad.png" alt="Logo Universidad" class="logo-img">
+            <img src="logo_FCA.png" alt="Logo FCA" class="logo-img">
+        </div>
+        <h1>Registro de Alumnos - FCA</h1>
+    </div>
+    
+    <div class="container">
+        <div id="successMessage" class="success-message">
+            ¡Registro exitoso! Los datos han sido guardados correctamente.
+        </div>
+        
+        <form id="registroForm">
+            <div class="form-group">
+                <label for="expediente">Número de Expediente:</label>
+                <input type="text" id="expediente" name="expediente" required>
+                <div id="expedienteError" class="error"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="apellidos">Apellidos:</label>
+                <input type="text" id="apellidos" name="apellidos" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="nombres">Nombre(s):</label>
+                <input type="text" id="nombres" name="nombres" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Correo Electrónico (@alumnos.uaq.mx):</label>
+                <input type="email" id="email" name="email" required>
+                <div id="emailError" class="error"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="carrera">Carrera:</label>
+                <select id="carrera" name="carrera" required>
+                    <option value="">Seleccione una carrera</option>
+                    <option value="Licenciatura en Actuaría">Licenciatura en Actuaría</option>
+                    <option value="Licenciatura en Administración">Licenciatura en Administración</option>
+                    <option value="Licenciatura en Administración Financiera">Licenciatura en Administración Financiera</option>
+                    <option value="Licenciatura en Contador Público">Licenciatura en Contador Público</option>
+                    <option value="Licenciatura en Economía Empresarial">Licenciatura en Economía Empresarial</option>
+                    <option value="Licenciatura en Gestión y Desarrollo de Empresas Sociales">Licenciatura en Gestión y Desarrollo de Empresas Sociales</option>
+                    <option value="Licenciatura en Negocios y Comercio Internacional">Licenciatura en Negocios y Comercio Internacional</option>
+                    <option value="Licenciatura en Negocios Turísticos">Licenciatura en Negocios Turísticos</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="semestre">Semestre:</label>
+                <input type="number" id="semestre" name="semestre" min="1" max="12" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="ingles">Nivel de Inglés:</label>
+                <select id="ingles" name="ingles" required>
+                    <option value="">Seleccione nivel</option>
+                    <option value="Básico">Básico</option>
+                    <option value="Intermedio">Intermedio</option>
+                    <option value="Avanzado">Avanzado</option>
+                    <option value="Nativo">Nativo</option>
+                </select>
+            </div>
+            
+            <button type="submit">Registrar</button>
+        </form>
+    </div>
+
+    <script>
+        // Base de datos simulada para almacenar registros
+        let registrosAlumnos = JSON.parse(localStorage.getItem('registrosAlumnos')) || [];
+        
+        document.getElementById('registroForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Limpiar mensajes de error previos
+            document.getElementById('expedienteError').textContent = '';
+            document.getElementById('emailError').textContent = '';
+            
+            // Obtener valores del formulario
+            const expediente = document.getElementById('expediente').value;
+            const apellidos = document.getElementById('apellidos').value;
+            const nombres = document.getElementById('nombres').value;
+            const email = document.getElementById('email').value;
+            const carrera = document.getElementById('carrera').value;
+            const semestre = document.getElementById('semestre').value;
+            const ingles = document.getElementById('ingles').value;
+            
+            // Validar correo electrónico
+            if (!email.endsWith('@alumnos.uaq.mx')) {
+                document.getElementById('emailError').textContent = 'El correo electrónico debe ser del dominio @alumnos.uaq.mx';
+                return;
+            }
+            
+            // Verificar si el expediente ya existe
+            const expedienteExistente = registrosAlumnos.some(alumno => alumno.expediente === expediente);
+            if (expedienteExistente) {
+                document.getElementById('expedienteError').textContent = 'Este número de expediente ya está registrado';
+                return;
+            }
+            
+            // Verificar si el correo ya existe
+            const emailExistente = registrosAlumnos.some(alumno => alumno.email === email);
+            if (emailExistente) {
+                document.getElementById('emailError').textContent = 'Este correo electrónico ya está registrado';
+                return;
+            }
+            
+            // Crear objeto con los datos del alumno
+            const alumno = {
+                expediente,
+                apellidos,
+                nombres,
+                email,
+                carrera,
+                semestre,
+                ingles
+            };
+            
+            // Agregar a la base de datos simulada
+            registrosAlumnos.push(alumno);
+            localStorage.setItem('registrosAlumnos', JSON.stringify(registrosAlumnos));
+            
+            // Mostrar mensaje de éxito
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('registroForm').reset();
+            
+            // Ocultar mensaje después de 5 segundos
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

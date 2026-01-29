@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restablecer Contraseña - FCA UAQ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        .header {
+            background-color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .logo-img {
+            height: 100px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: rgb(11, 128, 124);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+        }
+
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .success-message {
+            background-color: #dff0d8;
+            color: #3c763d;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .info-message {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: rgb(11, 128, 124);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: rgb(9, 107, 104);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: rgb(11, 128, 124);
+            text-decoration: none;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        .steps {
+            background-color: #f8f9fa;
+            border-left: 4px solid rgb(11, 128, 124);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .steps ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .steps li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logos">
+            <img src="img/logo_universidad.jpeg" alt="Logo Universidad" class="logo-img">
+            <img src="img/sormi1.png" alt="Sormi" class="logo-img">
+            <img src="img/logo_FCA.jpeg" alt="Logo FCA" class="logo-img">
+        </div>
+        <h1>Restablecer Contraseña - FCA</h1>
+    </div>
+    
+    <div class="container">
+        <?php
+        session_start();
+        
+        // Mostrar mensajes
+        if (isset($_GET['error'])) {
+            echo '<div class="error-message">'.htmlspecialchars($_GET['error']).'</div>';
+        }
+        
+        if (isset($_GET['success'])) {
+            echo '<div class="success-message">'.htmlspecialchars($_GET['success']).'</div>';
+        }
+        
+        if (isset($_GET['info'])) {
+            echo '<div class="info-message">'.htmlspecialchars($_GET['info']).'</div>';
+        }
+        
+        // Mostrar formulario apropiado
+        if (!isset($_GET['token'])) {
+            // Formulario para solicitar restablecimiento
+            ?>
+            <div class="steps">
+                <h3>Proceso de restablecimiento:</h3>
+                <ol>
+                    <li>Ingresa tu número de expediente y correo electrónico</li>
+                    <li>Recibirás un enlace de restablecimiento en tu correo</li>
+                    <li>Haz clic en el enlace para crear una nueva contraseña</li>
+                    <li>La nueva contraseña se guardará en el sistema de respaldo</li>
+                </ol>
+            </div>
+            
+            <form action="process_reset_request.php" method="POST">
+                <div class="form-group">
+                    <label for="expediente">Número de Expediente (6 dígitos):</label>
+                    <input type="text" id="expediente" name="expediente" required 
+                           maxlength="6" pattern="\d{6}" 
+                           title="Ingrese su número de expediente de 6 dígitos">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Correo Electrónico:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <button type="submit">Solicitar Restablecimiento</button>
+            </form>
+            <?php
+        } else {
+            // Formulario para establecer nueva contraseña
+            $token = $_GET['token'];
+            ?>
+            <form action="process_new_password.php" method="POST">
+                <input type="hidden" name="token" value="<?php echo htmlspecialchars($token); ?>">
+                
+                <div class="form-group">
+                    <label for="new_password">Nueva Contraseña:</label>
+                    <div class="password-container">
+                        <input type="password" id="new_password" name="new_password" required minlength="6">
+                        <i class="fas fa-eye toggle-password" id="toggleNewPassword"></i>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm_password">Confirmar Contraseña:</label>
+                    <div class="password-container">
+                        <input type="password" id="confirm_password" name="confirm_password" required minlength="6">
+                        <i class="fas fa-eye toggle-password" id="toggleConfirmPassword"></i>
+                    </div>
+                </div>
+                
+                <button type="submit">Establecer Nueva Contraseña</button>
+            </form>
+            <?php
+        }
+        ?>
+        
+        <div class="back-link">
+            <a href="login.php">← Volver al inicio de sesión</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle para nueva contraseña
+            const toggleNewPassword = document.getElementById('toggleNewPassword');
+            if (toggleNewPassword) {
+                const newPassword = document.getElementById('new_password');
+                toggleNewPassword.addEventListener('click', function() {
+                    const type = newPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+                    newPassword.setAttribute('type', type);
+                    this.classList.toggle('fa-eye');
+                    this.classList.toggle('fa-eye-slash');
+                });
+            }
+            
+            // Toggle para confirmar contraseña
+            const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+            if (toggleConfirmPassword) {
+                const confirmPassword = document.getElementById('confirm_password');
+                toggleConfirmPassword.addEventListener('click', function() {
+                    const type = confirmPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+                    confirmPassword.setAttribute('type', type);
+                    this.classList.toggle('fa-eye');
+                    this.classList.toggle('fa-eye-slash');
+                });
+            }
+            
+            // Validar que las contraseñas coincidan
+            const newPasswordInput = document.getElementById('new_password');
+            const confirmPasswordInput = document.getElementById('confirm_password');
+            const form = document.querySelector('form');
+            
+            if (form && newPasswordInput && confirmPasswordInput) {
+                form.addEventListener('submit', function(e) {
+                    if (newPasswordInput.value !== confirmPasswordInput.value) {
+                        e.preventDefault();
+                        alert('Las contraseñas no coinciden. Por favor, verifica.');
+                    }
+                });
+            }
+            
+            // Validación en tiempo real para el expediente
+            const expedienteInput = document.getElementById('expediente');
+            if (expedienteInput) {
+                expedienteInput.addEventListener('input', function() {
+                    this.value = this.value.replace(/[^\d]/g, '');
+                    if (this.value.length > 6) {
+                        this.value = this.value.substring(0, 6);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
